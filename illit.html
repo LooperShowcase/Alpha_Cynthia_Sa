@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILLIT - Wiki Profile</title>
+    <!-- Linking the external stylesheet -->
+    <link rel="stylesheet" href="styleee.css">
+    <!-- Google Fonts for a cute, clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <ul id="navbar">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="awards.html">kpop awards</a></li>
+        <li><a href="straykids.html">stray kids</a></li>
+        <li><a href="illit.html">illit</a></li>
+    </ul>
+
+    <header class="wiki-header">
+        <h1>ILLIT <span class="korean-name">(아일릿)</span></h1>
+        <p class="tagline">"Super Real Me" — Your favorite dreamy K-pop sensation ✨</p>
+        <hr>
+    </header>
+
+    <main class="wiki-container">
+        <!-- Overview Section -->
+        <section class="wiki-section overview">
+            <h2>🌸 Group Overview</h2>
+
+            <div class="album-showcase">
+                <div class="album-frame" role="button" tabindex="0" aria-label="Tap cover art for floating music, flower, and pink heart emojis">
+                    <span class="sparkle sparkle-1">✦</span>
+                    <span class="sparkle sparkle-2">♡</span>
+                    <span class="sparkle sparkle-3">✧</span>
+                    <img
+                        src="https://cdn.sonemic.net/i/600/s/42bcdb8cc8700c73b258b6a22eba1400/12657484/illit-cherish-my-love-cover-art.jpg"
+                        alt="ILLIT - Cherish (My Love) Cover Art"
+                        class="cover-art"
+                    >
+                    <div class="album-caption">
+                        <span class="album-badge">💿 ERA SPOTLIGHT</span>
+                        <strong>Cherish (My Love)</strong>
+                        <small>From <em>I'LL LIKE YOU</em> (2024)</small>
+                        <span class="tap-hint">tap for 🎵 🌸 💖</span>
+                    </div>
+                </div>
+            </div>
+
+            <p><strong>ILLIT</strong> (아일릿) is a 5-member multinational South Korean girl group under BE:LIFT Lab. Formed through the survival show <em>R U Next?</em>, the group officially debuted on March 25, 2024, with their first mini-album <em>SUPER REAL ME</em> and its breakout viral hit single, "Magnetic".</p>
+            
+            <div class="quick-facts">
+                <div class="fact-card">
+                    <span>Debut Date</span>
+                    <strong>March 25, 2024</strong>
+                </div>
+                <div class="fact-card">
+                    <span>Fandom Name</span>
+                    <strong>GLLIT (글릿)</strong>
+                </div>
+                <div class="fact-card">
+                    <span>Agency</span>
+                    <strong>BE:LIFT Lab</strong>
+                </div>
+                <div class="fact-card">
+                    <span>Active Members</span>
+                    <strong>5 Members</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members Section -->
+        <section class="wiki-section members">
+            <h2>✨ Meet the Members</h2>
+            <div class="member-grid">
+                <div class="member-card">
+                    <h3>Yunah (윤아)</h3>
+                    <p class="role">Leader / Lead Vocalist</p>
+                    <p>Known for her bright energy, charismatic stage presence, and being the oldest member.</p>
+                </div>
+                <div class="member-card">
+                    <h3>Minju (민주)</h3>
+                    <p class="role">Main Vocalist / Center</p>
+                    <p>Recognized for her angelic vocals, steady stage performance, and deep dedication.</p>
+                </div>
+                <div class="member-card">
+                    <h3>Moka (모카)</h3>
+                    <p class="role">Vocalist / Dancer</p>
+                    <p>A charming Japanese member known for her expressive eyes and sweet personality.</p>
+                </div>
+                <div class="member-card">
+                    <h3>Wonhee (원희)</h3>
+                    <p class="role">Vocalist</p>
+                    <p>Captivates fans with her unique vocal tone, youthful vibe, and bright charm.</p>
+                </div>
+                <div class="member-card">
+                    <h3>Iroha (이로하)</h3>
+                    <p class="role">Main Dancer / Maknae</p>
+                    <p>The youngest Japanese member renowned for her exceptional dancing and powerful skills.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discography / Hits Section -->
+        <section class="wiki-section discography">
+            <h2>🎵 Iconic Discography & Hits</h2>
+            <ul>
+                <li><strong>"Magnetic"</strong> (2024) — The historic viral debut track from <em>SUPER REAL ME</em> that topped global charts.</li>
+                <li><strong>"Cherish (My Love)"</strong> (2024) — Catchy pop anthem from their 2nd mini-album <em>I'LL LIKE YOU</em>.</li>
+                <li><strong>"Do the Dance"</strong> (2025) — Fun, upbeat track from their 3rd mini-album <em>bomb</em>.</li>
+                <li><strong>"You're Under Arrest"</strong> (2026) — Standout hit showcasing their evolving, playful concept from <em>BREAK EVEN</em>.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ILLIT Wiki Fan Page. Stream Magnetic! 🪄✨</p>
+    </footer>
+
+    <script>
+        (function () {
+            const frame = document.querySelector('.album-frame');
+            if (!frame) return;
+
+            const emojis = ['🎵', '🌸', '💖'];
+
+            function spawnBurst(originX, originY) {
+                const count = 4;
+                for (let i = 0; i < count; i++) {
+                    const pop = document.createElement('span');
+                    pop.className = 'pop-emoji';
+                    pop.textContent = emojis[(i + Math.floor(Math.random() * emojis.length)) % emojis.length];
+
+                    const side = Math.random() < 0.5 ? -1 : 1;
+                    const driftX = side * (28 + Math.random() * 58);
+                    const swayX = -side * (16 + Math.random() * 24);
+                    const liftY = -(75 + Math.random() * 75);
+                    const rot = side * (14 + Math.random() * 22);
+                    const scale = 0.92 + Math.random() * 0.35;
+
+                    pop.style.left = `${originX}px`;
+                    pop.style.top = `${originY}px`;
+                    pop.style.setProperty('--dx', `${driftX}px`);
+                    pop.style.setProperty('--sway', `${swayX}px`);
+                    pop.style.setProperty('--dy', `${liftY}px`);
+                    pop.style.setProperty('--rot', `${rot}deg`);
+                    pop.style.setProperty('--sc', `${scale}`);
+                    pop.style.animationDelay = `${i * 0.06}s`;
+
+                    frame.appendChild(pop);
+                    pop.addEventListener('animationend', () => pop.remove());
+                }
+            }
+
+            frame.addEventListener('pointerdown', (e) => {
+                const rect = frame.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                spawnBurst(x, y);
+            });
+
+            frame.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    spawnBurst(frame.clientWidth / 2, frame.clientHeight / 2);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

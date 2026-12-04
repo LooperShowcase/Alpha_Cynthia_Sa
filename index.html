@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Pop Phenomenon</title>
+  <!-- Google Fonts for a modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <ul id="navbar">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="awards.html">kpop awards</a></li>
+      <li><a href="straykids.html">stray kids</a></li>
+      <li><a href="illit.html">illit</a></li>
+    </ul>
+
+
+  <div class="container">
+    <header>
+      <h1>k-pop 🌟</h1>
+      <hr>
+    </header>
+
+    <div class="card">
+      <p>K-pop (Korean pop) is a global music and culture phenomenon originating in South Korea that blends pop, hip-hop, R&B, rock, and electronic dance music with high-energy choreography and cinematic music videos.</p>
+      <img class="img-medium" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW1Ax99QZaM3ENWM443n1Gqua7RH6eleg2sFsAo2w3YQ&s=10" alt="K-pop Performance">
+    </div>
+
+    <div class="card">
+      <p>The "Big 4" Agencies: The industry is heavily driven by entertainment companies that scout, house, and train young artists ("idols"). Historically led by the "Big 3"—SM Entertainment, YG Entertainment, and JYP Entertainment—HYBE (formerly Big Hit Entertainment) rose to equal prominence following the global success of BTS.</p>
+      <img class="img-small" src="https://i.redd.it/sthie8ovlx7d1.jpg" alt="K-pop Agencies chart">
+    </div>
+
+    <div class="card">
+      <h3>top 5 k-pop groups under jyp ent</h3>
+      <ol>
+        <li>twice</li>
+        <li>stray kids</li>
+        <li>itzy</li>
+        <li>nmixx</li>
+        <li>nexz</li>
+      </ol>
+    </div>
+  </div>
+<!-- K-POP EMOJI GAME SECTION -->
+    <div class="card game-card">
+      <h3>guess the k-pop group! 🎮</h3>
+      <div class="game-stats">
+        <span id="level-display">Level 1 / 15</span>
+        <span id="score-display">Score: 0</span>
+      </div>
+
+      <div id="game-area">
+        <div class="emoji-box" id="emoji-display">👦➡️🚪</div>
+        <p class="hint-text hidden" id="hint-display"></p>
+
+        <div class="input-group">
+          <input type="text" id="guess-input" placeholder="Type group name..." autocomplete="off">
+          <button id="submit-btn">Guess</button>
+        </div>
+
+        <div class="game-controls">
+          <button id="hint-btn" class="secondary-btn">Need a Hint?</button>
+          <button id="skip-btn" class="secondary-btn">Skip Level</button>
+        </div>
+
+        <p id="feedback-msg"></p>
+      </div>
+
+      <div id="end-screen" class="hidden">
+        <h2>🎉 Game Complete! 🎉</h2>
+        <p id="final-score-text"></p>
+        <button id="restart-btn">Play Again</button>
+      </div>
+    </div>
+
+    <script>
+      const nameOnlyLevels = [
+        { emojis: "👦➡️🚪", answer: ["boynextdoor", "boy next door"], hint: "Boy + Next + Door" },
+        { emojis: "👁️🔥", answer: ["illit"], hint: "Sounds like: Eye + Lit" },
+        { emojis: "🖤💗", answer: ["blackpink", "black pink"], hint: "Black + Pink" },
+        { emojis: "2️⃣✖️", answer: ["twice"], hint: "Two times" },
+        { emojis: "🧭🧒", answer: ["stray kids", "straykids"], hint: "Stray + Kids" },
+        { emojis: "🆕👖", answer: ["newjeans", "new jeans"], hint: "New + Jeans" },
+        { emojis: "❤️🍰", answer: ["red velvet", "redvelvet"], hint: "Red + Velvet" },
+        { emojis: "1️⃣7️⃣", answer: ["seventeen", "17"], hint: "The number 17" },
+        { emojis: "🌅✖️🤝", answer: ["tomorrow x together", "txt", "tomorrow by together"], hint: "Tomorrow + X + Together" },
+        { emojis: "👶👾", answer: ["babymonster", "baby monster", "baemon"], hint: "Baby + Monster" },
+        { emojis: "💋🧬", answer: ["kiss of life", "kissoflife", "kiof"], hint: "Kiss + Of + Life" },
+        { emojis: "👑🐉", answer: ["bigbang", "big bang"], hint: "Big + Bang" },
+        { emojis: "🎀🐱", answer: ["katseye"], hint: "Kat's + Eye" },
+        { emojis: "🌊🗺️", answer: ["wave to earth", "wavetoearth"], hint: "Wave + To + Earth" },
+        { emojis: "✨🔟", answer: ["wjsn", "cosmic girls"], hint: "10+ members girl group (WJSN)" }
+      ];
+
+      let currentLevel = 0;
+      let score = 0;
+
+      const levelDisplay = document.getElementById("level-display");
+      const scoreDisplay = document.getElementById("score-display");
+      const emojiDisplay = document.getElementById("emoji-display");
+      const hintDisplay = document.getElementById("hint-display");
+      const guessInput = document.getElementById("guess-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const hintBtn = document.getElementById("hint-btn");
+      const skipBtn = document.getElementById("skip-btn");
+      const feedbackMsg = document.getElementById("feedback-msg");
+      const gameArea = document.getElementById("game-area");
+      const endScreen = document.getElementById("end-screen");
+      const finalScoreText = document.getElementById("final-score-text");
+      const restartBtn = document.getElementById("restart-btn");
+
+      function loadLevel() {
+        const level = nameOnlyLevels[currentLevel];
+        levelDisplay.textContent = `Level ${currentLevel + 1} / ${nameOnlyLevels.length}`;
+        scoreDisplay.textContent = `Score: ${score}`;
+        emojiDisplay.textContent = level.emojis;
+        hintDisplay.textContent = `Hint: ${level.hint}`;
+        hintDisplay.classList.add("hidden");
+        guessInput.value = "";
+        feedbackMsg.textContent = "";
+        feedbackMsg.className = "";
+        guessInput.focus();
+      }
+
+      function checkGuess() {
+        const userGuess = guessInput.value.trim().toLowerCase();
+        if (!userGuess) return;
+
+        const validAnswers = nameOnlyLevels[currentLevel].answer;
+
+        if (validAnswers.includes(userGuess)) {
+          score++;
+          scoreDisplay.textContent = `Score: ${score}`;
+          feedbackMsg.textContent = "✨ Correct! Moving to next level...";
+          feedbackMsg.className = "correct";
+
+          setTimeout(() => {
+            nextLevel();
+          }, 1000);
+        } else {
+          feedbackMsg.textContent = "❌ Not quite! Try again or use a hint.";
+          feedbackMsg.className = "wrong";
+        }
+      }
+
+      function nextLevel() {
+        currentLevel++;
+        if (currentLevel < nameOnlyLevels.length) {
+          loadLevel();
+        } else {
+          gameArea.classList.add("hidden");
+          endScreen.classList.remove("hidden");
+          finalScoreText.textContent = `You guessed ${score} out of ${nameOnlyLevels.length} K-Pop groups! 🌟`;
+        }
+      }
+
+      submitBtn.addEventListener("click", checkGuess);
+
+      guessInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") checkGuess();
+      });
+
+      hintBtn.addEventListener("click", () => {
+        hintDisplay.classList.remove("hidden");
+      });
+
+      skipBtn.addEventListener("click", () => {
+        feedbackMsg.textContent = `Skipped! The answer was: ${nameOnlyLevels[currentLevel].answer[0].toUpperCase()}`;
+        feedbackMsg.className = "skipped";
+        setTimeout(() => {
+          nextLevel();
+        }, 1300);
+      });
+
+      restartBtn.addEventListener("click", () => {
+        currentLevel = 0;
+        score = 0;
+        endScreen.classList.add("hidden");
+        gameArea.classList.remove("hidden");
+        loadLevel();
+      });
+
+      loadLevel();
+    </script>
+</body>
+</html>

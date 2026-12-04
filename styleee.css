@@ -1,0 +1,358 @@
+/* Navbar Styling */
+ul#navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f4acd7;
+}
+
+#navbar li {
+    float: left;
+}
+
+li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover {
+    background-color: #ffbce5;
+}
+
+/* Base Body Styling */
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 100%);
+    color: #4a4063;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Header Styling */
+.wiki-header {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.wiki-header h1 {
+    font-size: 3rem;
+    color: #ff69b4;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+    letter-spacing: 2px;
+}
+
+.korean-name {
+    font-size: 1.8rem;
+    color: #9370db;
+    font-weight: 600;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: #7b68ee;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+hr {
+    border: none;
+    height: 3px;
+    background: linear-gradient(to right, #ffb6c1, #dda0dd, #87cefa);
+    border-radius: 50px;
+    width: 60%;
+    margin: 15px auto;
+}
+
+/* Layout Container */
+.wiki-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Wiki Sections */
+.wiki-section {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(221, 160, 221, 0.2);
+    border: 2px solid #ffe4e1;
+    transition: transform 0.3s ease;
+}
+
+.wiki-section:hover {
+    transform: translateY(-3px);
+}
+
+.wiki-section h2 {
+    color: #ba55d3;
+    font-size: 1.8rem;
+    margin-top: 0;
+    border-bottom: 2px dashed #ffb6c1;
+    padding-bottom: 8px;
+}
+
+/* Dreamy Album Art Showcase */
+.album-showcase {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0 24px;
+}
+
+.album-frame {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(145deg, #fff5fa, #f7efff);
+    padding: 14px 14px 18px;
+    border-radius: 24px;
+    border: 2px solid #ffc2dc;
+    box-shadow:
+        0 0 0 6px rgba(255, 182, 193, 0.22),
+        0 14px 28px rgba(186, 85, 211, 0.18);
+    max-width: 290px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+}
+
+.album-frame:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow:
+        0 0 0 8px rgba(221, 160, 221, 0.3),
+        0 18px 34px rgba(255, 105, 180, 0.25);
+}
+
+.album-frame:active {
+    transform: scale(0.98) rotate(-1deg);
+}
+
+.cover-art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(74, 64, 99, 0.12);
+    pointer-events: none;
+}
+
+.album-caption {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.album-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff85c0, #b388ff);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+}
+
+.album-caption strong {
+    color: #c71585;
+    font-size: 1.05rem;
+}
+
+.album-caption small {
+    color: #7b68ee;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.tap-hint {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #b565a7;
+    background: #fff0f7;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px dashed #f5b5d8;
+}
+
+/* Flowy Click-Popped Emojis */
+.pop-emoji {
+    position: absolute;
+    font-size: 1.35rem;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    will-change: transform, opacity;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: flowDriftUp 1.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes flowDriftUp {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    }
+    22% {
+        opacity: 0.96;
+        transform: translate(calc(-50% + var(--dx) * 0.55), calc(-50% + var(--dy) * 0.28)) scale(var(--sc)) rotate(calc(var(--rot) * 0.45));
+    }
+    62% {
+        opacity: 0.82;
+        transform: translate(calc(-50% + var(--dx) + var(--sway)), calc(-50% + var(--dy) * 0.68)) scale(var(--sc)) rotate(calc(var(--rot) * 0.8));
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx) * 0.85 + var(--sway)), calc(-50% + var(--dy))) scale(calc(var(--sc) * 0.85)) rotate(var(--rot));
+    }
+}
+
+/* Decorative Floating Accents Around Cover */
+.sparkle {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    animation: floatSparkle 3.6s ease-in-out infinite;
+}
+
+.sparkle-1 {
+    top: -12px;
+    right: -10px;
+    font-size: 1.35rem;
+    color: #ff69b4;
+    animation-delay: 0s;
+}
+
+.sparkle-2 {
+    bottom: 54px;
+    left: -13px;
+    font-size: 1.3rem;
+    color: #b388ff;
+    animation-delay: 1.1s;
+}
+
+.sparkle-3 {
+    top: 38%;
+    right: -14px;
+    font-size: 1.15rem;
+    color: #87cefa;
+    animation-delay: 2s;
+}
+
+@keyframes floatSparkle {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translateY(-6px) scale(1.12);
+        opacity: 1;
+    }
+}
+
+/* Quick Facts Cards */
+.quick-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.fact-card {
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #ffb6c1;
+}
+
+.fact-card span {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.fact-card strong {
+    font-size: 1rem;
+    color: #db7093;
+}
+
+/* Member Grid Cards */
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.member-card {
+    background: #fdf8ff;
+    border: 2px solid #e6e6fa;
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.member-card:hover {
+    background: #fff0f5;
+    border-color: #ffb6c1;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+}
+
+.member-card h3 {
+    margin: 0 0 5px 0;
+    color: #c71585;
+    font-size: 1.25rem;
+}
+
+.role {
+    font-size: 0.85rem;
+    color: #9370db;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.member-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Discography list styling */
+.discography ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.discography li {
+    background: #f9f4ff;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border-left: 5px solid #da70d6;
+    font-size: 0.95rem;
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #8a2be2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
